@@ -10,7 +10,3 @@ exec [ "$wm.xwayland.mode" = force ] && [ -n "${DISPLAY-}" ] && systemctl --user
 # re-apply its profile. Reload it rather than restart it: quick successive
 # reloads would otherwise hit its start limit.
 exec_always systemctl --user reload-or-restart regolith-init-kanshi.service
-
-# Set the default input method to none, unless the user chose one with
-# im-config (kept in ~/.xinputrc)
-exec [ -e ~/.xinputrc ] || im-config -n none
