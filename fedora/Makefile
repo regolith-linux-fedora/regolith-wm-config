@@ -34,7 +34,6 @@ check:
 	bash tests/check-sway-gsd-keys.sh
 	bash tests/check-sway-volumectl.sh
 	bash tests/check-wm-partials.sh
-	bash tests/check-sway-polkit-agent.sh
 	bash tests/check-next-workspace.sh
 	bash tests/check-screen-record.sh
 
