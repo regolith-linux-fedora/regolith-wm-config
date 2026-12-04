@@ -105,6 +105,7 @@ Requires:       regolith-wm-config
 Requires:       slop
 Requires:       xclip
 Requires:       xdotool
+Requires:       dbus-tools
 
 %description -n regolith-i3-session
 Regolith Desktop i3 session keybindings
