@@ -19,6 +19,8 @@ INIT=/usr/share/regolith-compositor/init
 STATE=$XDG_RUNTIME_DIR/regolith-compositor-provider
 
 provider=$(dpkg-query -S "$INIT" 2> /dev/null | cut -d: -f1)
+# RPM-based systems (Fedora) have no dpkg; ask rpm for the owner instead.
+[ -n "$provider" ] || provider=$(rpm -qf --qf '%{NAME}\n' "$INIT" 2> /dev/null) || provider=
 [ -n "$provider" ] || exit 0
 previous=$(cat "$STATE" 2> /dev/null)
 printf '%s\n' "$provider" > "$STATE"
