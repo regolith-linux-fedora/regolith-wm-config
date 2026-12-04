@@ -719,9 +719,11 @@ make -f fedora/Makefile check
 /usr/bin/regolith-wallpaper-cycle
 
 %files -n regolith-sway-polkit
+/usr/bin/regolith-sway-polkit-agent
 /usr/share/regolith/sway/config.d/85_polkit
 
 %files -n regolith-sway-polkit-xwayland
+/usr/bin/regolith-sway-polkit-agent
 /usr/share/regolith/sway/config.d/85_polkit_xwayland
 
 %files -n regolith-sway-gtklock
