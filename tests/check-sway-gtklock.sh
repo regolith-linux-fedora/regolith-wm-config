@@ -51,8 +51,13 @@ if [ "$1" = -t ] && [ "$2" = get_outputs ]; then
 fi
 echo "[swaymsg $*]" >> "$STUB_LOG"
 STUB
-printf '#!/bin/sh\nexit 0\n' > "$WORK/bin/busctl"
-printf '#!/bin/sh\nexit 0\n' > "$WORK/bin/on_ac_power"
+# busctl: UPower's OnBattery is $STUB_ON_BATTERY (unset: no UPower, so AC);
+# logind's lid switch settings are unset
+cat > "$WORK/bin/busctl" <<'STUB'
+#!/bin/sh
+case "$*" in *OnBattery*) [ -n "${STUB_ON_BATTERY-}" ] && echo "b $STUB_ON_BATTERY" ;; esac
+exit 0
+STUB
 # shellcheck disable=SC2016 # expanded by the stand-in, not here
 printf '#!/bin/sh\necho "[systemctl $*]" >> "$STUB_LOG"\n' > "$WORK/bin/systemctl"
 chmod +x "$WORK/bin/"*
@@ -260,6 +265,15 @@ expect 'lid close, LOCK: the colour' '[--style]' "[$CSS]" --
 run 'regolith-sway-clamshell LID_CLOSE' 'wm.lidclose.action.power: SLEEP' \
     "regolith.lockscreen.wallpaper.file: $SPACE"
 expect 'lid close, SLEEP: locks first' '[-d]' '[--style]' "[$CSS]" '[--background]' "[$SPACE]" -- '[systemctl suspend]'
+
+# The power source comes from UPower: the battery action on battery, the AC
+# action on AC
+run 'STUB_ON_BATTERY=true regolith-sway-clamshell LID_CLOSE' 'wm.lidclose.action.power: LOCK' \
+    'wm.lidclose.action.battery: SLEEP' "regolith.lockscreen.wallpaper.file: $SPACE"
+expect 'lid close on battery: battery action' '[-d]' '[--style]' "[$CSS]" '[--background]' "[$SPACE]" -- '[systemctl suspend]'
+run 'STUB_ON_BATTERY=false regolith-sway-clamshell LID_CLOSE' 'wm.lidclose.action.power: LOCK' \
+    'wm.lidclose.action.battery: SLEEP' "regolith.lockscreen.wallpaper.file: $SPACE"
+expect 'lid close on AC: AC action' '[--style]' "[$CSS]" '[--background]' "[$SPACE]" --
 
 # wm.program.lock_sway still replaces the default
 run 'regolith-sway-clamshell LID_CLOSE' 'wm.lidclose.action.power: LOCK' \

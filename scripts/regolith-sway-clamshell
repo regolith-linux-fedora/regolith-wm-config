@@ -26,11 +26,11 @@ exit_with_error() {
   exit 1
 }
 
-# on_ac_power exits 0 on mains power, 1 on battery and 255 when the power
-# source is unknown (no power sensors); only exit status 1 means battery.
+# On battery when UPower says so. Without UPower the power source is unknown
+# and the AC action applies, as in regolith-powerd and gnome-settings-daemon.
 on_battery() {
-  on_ac_power
-  [[ $? -eq 1 ]]
+  [[ $(busctl get-property org.freedesktop.UPower /org/freedesktop/UPower \
+    org.freedesktop.UPower OnBattery 2>/dev/null) == "b true" ]]
 }
 
 # The lock program is wm.program.lock_sway, as for the lock key. When it is
