@@ -363,6 +363,8 @@ install-regolith-sway-gtklock: install-stage
 	$(INSTALL) -d "$(DESTDIR)/usr/bin"
 	$(CP) scripts/regolith-sway-gtklock "$(DESTDIR)/usr/bin/"
 	$(INSTALL) -d "$(DESTDIR)/usr/lib/regolith/gtklock"
+	$(CP) "$(CURDIR)/_fedora_stage/usr/lib/regolith/gtklock/pam-conversation-module.so" "$(DESTDIR)/usr/lib/regolith/gtklock/"
+	$(INSTALL) -d "$(DESTDIR)/usr/lib/regolith/gtklock"
 	$(CP) "$(CURDIR)/_fedora_stage/usr/lib/regolith/gtklock/keyboard-layout-module.so" "$(DESTDIR)/usr/lib/regolith/gtklock/"
 	$(INSTALL) -d "$(DESTDIR)/usr/lib/regolith/gtklock"
 	$(CP) "$(CURDIR)/_fedora_stage/usr/lib/regolith/gtklock/gtklock-config-value" "$(DESTDIR)/usr/lib/regolith/gtklock/"
